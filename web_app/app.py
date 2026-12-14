@@ -15,6 +15,9 @@ class Event(BaseModel):
     userId: str
     amount: float
 
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
 
 @app.post("/events", status_code=202)
 def create_event(event: Event):
